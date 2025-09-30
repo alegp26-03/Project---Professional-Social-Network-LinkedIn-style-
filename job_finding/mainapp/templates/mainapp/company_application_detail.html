@@ -1,0 +1,196 @@
+<!-- mainapp/templates/mainapp/company_application_detail.html -->
+
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="application-detail-container bg-white p-8 rounded-lg shadow-lg max-w-4xl mx-auto my-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ title }}</h1>
+        <p class="text-gray-700 mb-6">Detailed view of the application from <strong class="font-semibold">{{ application.job_seeker.first_name }} {{ application.job_seeker.last_name }}</strong> for the position of <strong class="font-semibold">{{ application.job_offer.title }}</strong>.</p>
+
+        {# Applicant Information Section #}
+        <div class="mb-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4 border-b-2 border-blue-500 pb-2">Applicant Information</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
+                <p><strong class="font-semibold">Name:</strong> {{ application.job_seeker.first_name }} {{ application.job_seeker.last_name }}</p>
+                <p><strong class="font-semibold">Email:</strong>
+                    {% if application.job_seeker.contact_email %}
+                        <a href="mailto:{{ application.job_seeker.contact_email }}" class="text-blue-600 hover:underline">{{ application.job_seeker.contact_email }}</a>
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </p>
+                <p><strong class="font-semibold">Phone:</strong> {{ application.job_seeker.phone_number|default:"Not provided" }}</p>
+                <p><strong class="font-semibold">Location:</strong> {{ application.job_seeker.city|default:"N/A" }}, {{ application.job_seeker.country|default:"N/A" }}</p>
+                <p><strong class="font-semibold">LinkedIn:</strong>
+                    {% if application.job_seeker.linkedin_profile %}
+                        <a href="{{ application.job_seeker.linkedin_profile }}" target="_blank" class="text-blue-600 hover:underline">View Profile</a>
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </p>
+                <p><strong class="font-semibold">Other Resume/Portfolio:</strong>
+                    {% if application.job_seeker.other_resume_link %}
+                        <a href="{{ application.job_seeker.other_resume_link }}" target="_blank" class="text-blue-600 hover:underline">View Link</a>
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </p>
+                <p><strong class="font-semibold">Resume File:</strong>
+                    {% if application.resume_file_at_application %}
+                        <a href="{{ application.resume_file_at_application.url }}" target="_blank" class="text-blue-600 hover:underline">Download Resume</a>
+                    {% elif application.job_seeker.resume %}
+                        <span class="text-yellow-600">Original resume available on job seeker profile.</span>
+                        <a href="{{ application.job_seeker.resume.url }}" target="_blank" class="text-blue-600 hover:underline ml-2">(Download Latest)</a>
+                    {% else %}
+                        No resume uploaded.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Work Experience:</h3>
+                <p class="text-gray-700 whitespace-pre-wrap">{{ application.job_seeker.experience|default:"Not provided." }}</p>
+            </div>
+            <div class="mt-4">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Education:</h3>
+                <p class="text-gray-700 whitespace-pre-wrap">{{ application.job_seeker.education|default:"Not provided." }}</p>
+            </div>
+            <div class="mt-4">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Skills:</h3>
+                <p class="text-gray-700 whitespace-pre-wrap">{{ application.job_seeker.skills|default:"Not provided." }}</p>
+            </div>
+        </div>
+
+        {# Application Details & Response Data #}
+        <div class="mb-8 p-6 bg-green-50 rounded-lg border border-green-200">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4 border-b-2 border-green-500 pb-2">Application Details</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 mb-6">
+                <p><strong class="font-semibold">Applied For:</strong> <a href="{% url 'job_detail' application.job_offer.id %}" class="text-blue-600 hover:underline">{{ application.job_offer.title }}</a></p>
+                <p><strong class="font-semibold">Application Date:</strong> {{ application.application_date|date:"F j, Y, P" }}</p>
+                <p><strong class="font-semibold">Current Status:</strong>
+                    <span class="font-bold
+                        {% if application.status == 'pending' %}text-yellow-600
+                        {% elif application.status == 'reviewed' %}text-blue-600
+                        {% elif application.status == 'interviewing' %}text-purple-600
+                        {% elif application.status == 'offered' %}text-green-600
+                        {% elif application.status == 'rejected' %}text-red-600
+                        {% elif application.status == 'hired' %}text-teal-600
+                        {% elif application.status == 'withdrawn' %}text-gray-600
+                        {% endif %}">
+                        {{ application.get_status_display }}
+                    </span>
+                </p>
+                <p><strong class="font-semibold">Rating:</strong>
+                    {% if application.rating %}
+                        <span class="font-bold text-gray-800">{{ application.rating }} Star{% if application.rating != 1 %}s{% endif %}</span>
+                        <span class="text-sm text-gray-600">({{ application.get_rating_display }})</span>
+                    {% else %}
+                        <span class="text-gray-400">Not Rated</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if application.response_data %}
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Applicant Responses:</h3>
+                <ul class="list-disc list-inside text-gray-700">
+                    {% for key, value in application.response_data.items %}
+                        <li><strong>{{ key }}:</strong> {{ value }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-gray-600">No custom responses provided for this application.</p>
+            {% endif %}
+        </div>
+
+        {# Update Application Status, Notes, and Rating Form #}
+        <div class="mb-8 p-6 bg-purple-50 rounded-lg border border-purple-200">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4 border-b-2 border-purple-500 pb-2">Update Application</h2>
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+
+                {# Non-field errors #}
+                {% if form.non_field_errors %}
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                        <strong class="font-bold">Error!</strong>
+                        <span class="block sm:inline">{{ form.non_field_errors }}</span>
+                    </div>
+                {% endif %}
+
+                {# Status field #}
+                <div class="flex flex-col">
+                    <label for="{{ form.status.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                        {{ form.status.label }}
+                    </label>
+                    {{ form.status }}
+                    {% for error in form.status.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                {# Rating field #}
+                <div class="flex flex-col">
+                    <label for="{{ form.rating.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                        {{ form.rating.label }}
+                    </label>
+                    {{ form.rating }}
+                    {% if form.rating.help_text %}
+                        <p class="mt-1 text-sm text-gray-500">{{ form.rating.help_text }}</p>
+                    {% endif %}
+                    {% for error in form.rating.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                {# Notes field #}
+                <div class="flex flex-col">
+                    <label for="{{ form.notes.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                        {{ form.notes.label }}
+                    </label>
+                    {{ form.notes }}
+                    {% for error in form.notes.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <button type="submit"
+                        class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300 ease-in-out">
+                    Update Application
+                </button>
+            </form>
+        </div>
+
+        {# Application History Section #}
+        <div class="p-6 bg-gray-50 rounded-lg border border-gray-200">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4 border-b-2 border-gray-500 pb-2">Application History</h2>
+            {% if application_history %}
+                <ul class="space-y-3">
+                    {% for entry in application_history %}
+                        <li class="p-3 bg-white rounded-md shadow-sm border border-gray-100">
+                            <p class="text-sm text-gray-800">
+                                <span class="font-bold">{{ entry.new_status|capfirst }}</span>
+                                {% if entry.old_status %}
+                                    (from {{ entry.old_status|capfirst }})
+                                {% endif %}
+                                on {{ entry.change_date|date:"F j, Y" }} at {{ entry.change_date|time:"P" }}
+                                {% if entry.changed_by %}
+                                    by <span class="font-medium">{{ entry.changed_by.username }}</span>.
+                                {% endif %}
+                            </p>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-gray-600">No status change history for this application yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="{% url 'company_applications_dashboard' %}"
+               class="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                Back to Applications Dashboard
+            </a>
+        </div>
+    </div>
+{% endblock content %}

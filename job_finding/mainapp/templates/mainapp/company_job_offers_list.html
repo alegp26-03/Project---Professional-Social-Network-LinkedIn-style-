@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load custom_filters %} {# This line is crucial to load your custom tags/filters #}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="dashboard-container bg-white p-8 rounded-lg shadow-lg max-w-6xl mx-auto my-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ title }}</h1>
+        <p class="text-gray-700 mb-6">Manage all your company's job offers, including active and inactive postings.</p>
+
+        {# Filter and Sort Form #}
+        <form method="get" class="mb-8 p-6 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+                {# Search by Title/Description #}
+                <div>
+                    <label for="q" class="block text-sm font-medium text-gray-700">Search Title/Description:</label>
+                    <input type="text" id="q" name="q" value="{{ search_query|default:'' }}"
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                </div>
+
+                {# Filter by Industry #}
+                <div>
+                    <label for="industry" class="block text-sm font-medium text-gray-700">Filter by Industry:</label>
+                    <select id="industry" name="industry"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                        <option value="">All Industries</option>
+                        {% for industry in available_industries %}
+                            <option value="{{ industry }}" {% if industry_filter == industry %}selected{% endif %}>{{ industry }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {# Filter by Position #}
+                <div>
+                    <label for="position" class="block text-sm font-medium text-gray-700">Filter by Position:</label>
+                    <select id="position" name="position"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                        <option value="">All Positions</option>
+                        {% for position in available_positions %}
+                            <option value="{{ position }}" {% if position_filter == position %}selected{% endif %}>{{ position }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {# Filter by Status #}
+                <div>
+                    <label for="status" class="block text-sm font-medium text-gray-700">Filter by Status:</label>
+                    <select id="status" name="status"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                        <option value="">All Statuses</option>
+                        {% for status_val, status_display in status_choices %}
+                            <option value="{{ status_val }}" {% if status_filter == status_val %}selected{% endif %}>{{ status_display }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {# Filter by Published Date (Start) #}
+                <div>
+                    <label for="start_date" class="block text-sm font-medium text-gray-700">Published After:</label>
+                    <input type="date" id="start_date" name="start_date" value="{{ start_date_filter|default:'' }}"
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                </div>
+
+                {# Filter by Published Date (End) #}
+                <div>
+                    <label for="end_date" class="block text-sm font-medium text-gray-700">Published Before:</label>
+                    <input type="date" id="end_date" name="end_date" value="{{ end_date_filter|default:'' }}"
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                </div>
+
+                {# Sort By #}
+                <div>
+                    <label for="sort_by" class="block text-sm font-medium text-gray-700">Sort By:</label>
+                    <select id="sort_by" name="sort_by"
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                        {% for sort_val, sort_display in sort_options %}
+                            <option value="{{ sort_val }}" {% if sort_by == sort_val %}selected{% endif %}>{{ sort_display }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex space-x-4 mt-6">
+                <button type="submit"
+                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Apply Filters
+                </button>
+                <a href="{% url 'company_job_offers_list' %}"
+                   class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                    Clear Filters
+                </a>
+            </div>
+        </form>
+
+        {# Link to Post New Job Offer #}
+        <div class="mb-6">
+            <a href="{% url 'create_job_offer' %}"
+               class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-300 ease-in-out">
+               <svg class="-ml-1 mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                 <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+               </svg>
+               Post New Job Offer
+            </a>
+        </div>
+
+        {# Display Job Offers #}
+        {% if job_offers %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for offer in job_offers %}
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 ease-in-out border border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                            <a href="{% url 'job_detail' offer.id %}" class="text-blue-600 hover:underline">
+                                {{ offer.title }}
+                            </a>
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-1"><strong>Industry:</strong> <span class="font-medium">{{ offer.industry }}</span></p>
+                        <p class="text-sm text-gray-600 mb-1"><strong>Position:</strong> <span class="font-medium">{{ offer.position }}</span></p>
+                        <p class="text-xs text-gray-500 mt-2 mb-3">Published: {{ offer.published_date|date:"F j, Y" }}</p>
+                        <p class="text-sm text-gray-600"><strong>Status:</strong>
+                            <span class="font-bold {% if offer.is_active %}text-green-600{% else %}text-red-600{% endif %}">
+                                {% if offer.is_active %}Active{% else %}Inactive{% endif %}
+                            </span>
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <a href="{% url 'edit_job_offer' offer.id %}"
+                               class="inline-block px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition duration-300 ease-in-out text-sm font-medium shadow-sm">
+                               Edit Offer
+                            </a>
+                            <a href="{% url 'view_applications' offer.id %}"
+                               class="inline-block px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300 ease-in-out text-sm font-medium shadow-sm">
+                                View Applications ({{ offer.application_set.count }}) {# Displays application count #}
+                            </a>
+                            <form action="{% url 'toggle_job_offer_status' offer.id %}" method="post" class="inline-block">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="inline-block px-4 py-2 rounded-md transition duration-300 ease-in-out text-sm font-medium
+                                        {% if offer.is_active %}bg-red-500 hover:bg-red-600 text-white{% else %}bg-green-500 hover:bg-green-600 text-white{% endif %}">
+                                    {% if offer.is_active %}Deactivate{% else %}Activate{% endif %}
+                                </button>
+                            </form>
+                            <a href="{% url 'define_response_fields' offer.id %}"
+                               class="inline-block px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition duration-300 ease-in-out text-sm font-medium shadow-sm">
+                                Define Fields
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {# Pagination Controls #}
+            <div class="pagination flex justify-center mt-8 space-x-2">
+                {% if job_offers.has_previous %}
+                    <a href="?page=1&{% remove_page_param %}"
+                       class="px-3 py-2 leading-tight text-blue-600 bg-white border border-blue-300 rounded-l-lg hover:bg-blue-100 hover:text-blue-700">First</a>
+                    <a href="?page={{ job_offers.previous_page_number }}&{% remove_page_param %}"
+                       class="px-3 py-2 leading-tight text-blue-600 bg-white border border-blue-300 hover:bg-blue-100 hover:text-blue-700">Previous</a>
+                {% endif %}
+
+                {% for i in job_offers.paginator.page_range %}
+                    {% if job_offers.number == i %}
+                        <span class="px-3 py-2 leading-tight text-white bg-blue-500 border border-blue-500 rounded-md">{{ i }}</span>
+                    {% elif i > job_offers.number|add:'-3' and i < job_offers.number|add:'3' %} {# Show 2 pages before and after current #}
+                        <a href="?page={{ i }}&{% remove_page_param %}"
+                           class="px-3 py-2 leading-tight text-blue-600 bg-white border border-blue-300 rounded-md hover:bg-blue-100 hover:text-blue-700">{{ i }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if job_offers.has_next %}
+                    <a href="?page={{ job_offers.next_page_number }}&{% remove_page_param %}"
+                       class="px-3 py-2 leading-tight text-blue-600 bg-white border border-blue-300 hover:bg-blue-100 hover:text-blue-700">Next</a>
+                    <a href="?page={{ job_offers.paginator.num_pages }}&{% remove_page_param %}"
+                       class="px-3 py-2 leading-tight text-blue-600 bg-white border border-blue-300 rounded-r-lg hover:bg-blue-100 hover:text-blue-700">Last</a>
+                {% endif %}
+            </div>
+
+        {% else %}
+            <p class="text-center text-gray-600 text-lg py-6">You haven't posted any job offers yet. Click "Post New Job Offer" to get started!</p>
+        {% endif %}
+    </div>
+{% endblock content %}

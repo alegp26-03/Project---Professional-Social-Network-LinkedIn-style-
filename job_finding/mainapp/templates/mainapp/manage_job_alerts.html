@@ -1,0 +1,109 @@
+<!-- job_finding/mainapp/templates/mainapp/manage_job_alerts.html -->
+
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="alerts-container bg-white p-8 rounded-lg shadow-lg max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">{{ title }}</h1>
+
+        {# Create New Alert Form #}
+        <div class="mb-10 p-6 bg-blue-50 rounded-lg border border-blue-200">
+            <h2 class="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 mb-4">Create New Alert</h2>
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create"> {# Hidden input to identify action #}
+
+                {% for field in form %}
+                    <div class="mb-4">
+                        <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                            {{ field.label }}
+                            {% if field.field.required %}<span class="text-red-500">*</span>{% endif %}
+                        </label>
+                        {{ field }} {# Renders input with classes from forms.py #}
+
+                        {% if field.help_text %}
+                            <p class="mt-1 text-sm text-gray-500">{{ field.help_text }}</p>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                        <strong class="font-bold">Error!</strong>
+                        <ul class="mt-1 list-disc list-inside">
+                            {% for error in form.non_field_errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <button type="submit"
+                        class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300 ease-in-out">
+                    Create Alert
+                </button>
+            </form>
+        </div>
+
+        {# Existing Alerts List #}
+        <div class="mt-10">
+            <h2 class="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 mb-4">Your Existing Alerts</h2>
+            {% if existing_alerts %}
+                <div class="space-y-4">
+                    {% for alert in existing_alerts %}
+                        <div class="bg-gray-50 p-4 rounded-lg shadow-sm border border-gray-200 flex items-center justify-between flex-wrap gap-2">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900">
+                                    {% if alert.keywords %}Keywords: "{{ alert.keywords }}" {% endif %}
+                                    {% if alert.industry %}Industry: "{{ alert.industry }}" {% endif %}
+                                    {% if alert.position %}Position: "{{ alert.position }}" {% endif %}
+                                    {% if not alert.keywords and not alert.industry and not alert.position %}Broad Alert{% endif %}
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    Status:
+                                    <span class="font-bold {% if alert.is_active %}text-green-600{% else %}text-red-600{% endif %}">
+                                        {% if alert.is_active %}Active{% else %}Inactive{% endif %}
+                                    </span>
+                                    | Created: {{ alert.created_at|date:"F j, Y, P" }}
+                                    {% if alert.last_sent %}| Last Sent: {{ alert.last_sent|date:"F j, Y, P" }}{% endif %}
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                {# Toggle Active/Inactive Button #}
+                                <form action="{% url 'manage_job_alerts' %}" method="post" class="inline-block">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="alert_id" value="{{ alert.id }}">
+                                    <input type="hidden" name="action" value="toggle">
+                                    <button type="submit"
+                                            class="px-3 py-1 rounded-md text-sm transition duration-300
+                                            {% if alert.is_active %}bg-red-500 text-white hover:bg-red-600
+                                            {% else %}bg-green-500 text-white hover:bg-green-600{% endif %}">
+                                        {% if alert.is_active %}Deactivate{% else %}Activate{% endif %}
+                                    </button>
+                                </form>
+                                {# Delete Button #}
+                                <form action="{% url 'manage_job_alerts' %}" method="post" class="inline-block">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="alert_id" value="{{ alert.id }}">
+                                    <input type="hidden" name="action" value="delete">
+                                    <button type="submit"
+                                            class="px-3 py-1 bg-gray-500 text-white rounded-md hover:bg-gray-600 text-sm transition duration-300">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center text-gray-600 text-lg py-6">You don't have any active job alerts. Create one above to get started!</p>
+            {% endif %}
+        </div>
+
+    </div>
+{% endblock content %}

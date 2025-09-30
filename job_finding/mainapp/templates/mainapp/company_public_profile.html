@@ -1,0 +1,47 @@
+<!-- job_finding/mainapp/templates/mainapp/company_public_profile.html -->
+
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="company-public-profile-container bg-white p-8 rounded-lg shadow-lg max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">Company Profile: {{ company.name }}</h1>
+        <p class="text-gray-700 mb-6">{{ company.description|default:"No description provided yet." }}</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 mb-6 border-b pb-6 border-gray-200">
+            <p><strong class="font-semibold">Website:</strong>
+                {% if company.website %}
+                    <a href="{{ company.website }}" target="_blank" class="text-blue-600 hover:underline">{{ company.website }}</a>
+                {% else %}
+                    Not provided
+                {% endif %}
+            </p>
+            <p><strong class="font-semibold">Headquarters:</strong> {{ company.headquarters|default:"Not provided" }}</p>
+            <p><strong class="font-semibold">Industry:</strong> {{ company.industry|default:"Not provided" }}</p>
+            <p><strong class="font-semibold">Founding Date:</strong> {{ company.founding_date|date:"F j, Y"|default:"Not provided" }}</p>
+        </div>
+
+        <h2 class="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 mb-4">Active Job Offers by {{ company.name }}</h2>
+        {% if job_offers %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for offer in job_offers %}
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 ease-in-out border border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                            <a href="{% url 'job_detail' offer.id %}" class="text-blue-600 hover:underline">
+                                {{ offer.title }}
+                            </a>
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-1"><strong>Industry:</strong> <span class="font-medium">{{ offer.industry }}</span></p>
+                        <p class="text-sm text-gray-600 mb-1"><strong>Position:</strong> <span class="font-medium">{{ offer.position }}</span></p>
+                        <p class="text-xs text-gray-500 mt-2">Published: {{ offer.published_date|date:"F j, Y" }}</p>
+                        {# NOTE: Job seeker can now start conversation FROM this job offer detail page #}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-gray-600 text-lg py-6">This company currently has no active job offers.</p>
+        {% endif %}
+
+    </div>
+{% endblock content %}

@@ -1,0 +1,175 @@
+<!-- job_finding/mainapp/templates/mainapp/conversation_list.html -->
+
+{% extends "base.html" %}
+{% load mainapp_filters %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="messages-container bg-white p-8 rounded-lg shadow-lg max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">{{ title }}</h1>
+
+        {# NEW: Filter and Sort Section #}
+        <div class="bg-gray-100 p-6 rounded-lg shadow-inner mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Filter & Sort Conversations</h2>
+            <form method="GET" action="{% url 'conversation_list' %}" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 items-end">
+                {# Status Filter #}
+                <div>
+                    <label for="{{ filter_form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        {{ filter_form.status.label }}
+                    </label>
+                    {{ filter_form.status }}
+                </div>
+
+                {# Search Query Filter #}
+                <div>
+                    <label for="{{ filter_form.search_query.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        {{ filter_form.search_query.label }}
+                    </label>
+                    {{ filter_form.search_query }}
+                </div>
+
+                {# Job Title Filter #}
+                <div>
+                    <label for="{{ filter_form.job_title.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        {{ filter_form.job_title.label }}
+                    </label>
+                    {{ filter_form.job_title }}
+                </div>
+
+                {# Sort By #}
+                <div>
+                    <label for="{{ filter_form.sort_by.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                        {{ filter_form.sort_by.label }}
+                    </label>
+                    {{ filter_form.sort_by }}
+                </div>
+
+                {# Filter Buttons #}
+                <div class="col-span-full flex justify-end space-x-3 mt-4">
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300 ease-in-out">
+                        Apply Filters
+                    </button>
+                    {% if request.GET %} {# Show clear filters only if there are active filters #}
+                        <a href="{% url 'conversation_list' %}"
+                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-500 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition duration-300 ease-in-out">
+                            Clear Filters
+                        </a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+
+        {% if conversations %}
+            <div class="space-y-4">
+                {% for convo in conversations %}
+                    {# Determine the other participant's username/name #}
+                    {% if convo.company_user == request.user %}
+                        {% with other_participant_name=convo.job_seeker_user.first_name|default:convo.job_seeker_user.username %}
+                            {% with other_participant_type='Job Seeker' %}
+                                <a href="{% url 'conversation_detail' convo.id %}" class="block p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300 ease-in-out border
+                                    {% if convo.is_active %}bg-green-50 border-green-200{% else %}bg-gray-50 border-gray-200{% endif %}"> {# Active/Archived styling #}
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-lg font-semibold text-gray-900">
+                                            Conversation with {{ other_participant_name }} ({{ other_participant_type }})
+                                        </h3>
+                                        <div class="flex items-center space-x-2"> {# Added space-x-2 for spacing #}
+                                            <span class="text-sm text-gray-500">{{ convo.last_message_at|date:"F j, Y, P" }}</span>
+                                            {% if not convo.is_active %}
+                                                <span class="px-2 py-0.5 bg-gray-300 text-gray-700 text-xs font-bold rounded-full">Archived</span> {# Archived tag #}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    {% if convo.subject %}<p class="text-sm text-gray-600 mt-1">Subject: {{ convo.subject }}</p>{% endif %}
+                                    {# Display last message snippet #}
+                                    {% with last_msg=convo.messages.last %}
+                                        {% if last_msg %}
+                                            <p class="text-sm text-gray-700 mt-2">
+                                                <span class="font-medium">{{ last_msg.sender.first_name|default:last_msg.sender.username }}:</span>
+                                                {{ last_msg.content|truncatechars:80 }}
+                                                {% if not last_msg.is_read and last_msg.sender != request.user %}
+                                                    <span class="ml-2 px-2 py-0.5 bg-blue-500 text-white text-xs font-bold rounded-full">New</span>
+                                                {% endif %}
+                                            </p>
+                                        {% else %}
+                                            <p class="text-sm text-gray-500 mt-2">No messages yet.</p>
+                                        {% endif %}
+                                    {% endwith %}
+                                </a>
+                            {% endwith %}
+                        {% endwith %}
+                    {% else %} {# request.user is job_seeker_user #}
+                        {% with other_participant_name=convo.company_user.company_profile.name|default:convo.company_user.username %}
+                            {% with other_participant_type='Company' %}
+                                <a href="{% url 'conversation_detail' convo.id %}" class="block p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300 ease-in-out border
+                                    {% if convo.is_active %}bg-green-50 border-green-200{% else %}bg-gray-50 border-gray-200{% endif %}"> {# Active/Archived styling #}
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-lg font-semibold text-gray-900">
+                                            Conversation with {{ other_participant_name }} ({{ other_participant_type }})
+                                        </h3>
+                                        <div class="flex items-center space-x-2"> {# Added space-x-2 for spacing #}
+                                            <span class="text-sm text-gray-500">{{ convo.last_message_at|date:"F j, Y, P" }}</span>
+                                            {% if not convo.is_active %}
+                                                <span class="px-2 py-0.5 bg-gray-300 text-gray-700 text-xs font-bold rounded-full">Archived</span> {# Archived tag #}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    {% if convo.subject %}<p class="text-sm text-gray-600 mt-1">Subject: {{ convo.subject }}</p>{% endif %}
+                                    {# Display last message snippet #}
+                                    {% with last_msg=convo.messages.last %}
+                                        {% if last_msg %}
+                                            <p class="text-sm text-gray-700 mt-2">
+                                                <span class="font-medium">{{ last_msg.sender.first_name|default:last_msg.sender.username }}:</span>
+                                                {{ last_msg.content|truncatechars:80 }}
+                                                {% if not last_msg.is_read and last_msg.sender != request.user %}
+                                                    <span class="ml-2 px-2 py-0.5 bg-blue-500 text-white text-xs font-bold rounded-full">New</span>
+                                                {% endif %}
+                                            </p>
+                                        {% else %}
+                                            <p class="text-sm text-gray-500 mt-2">No messages yet.</p>
+                                        {% endif %}
+                                    {% endwith %}
+                                </a>
+                            {% endwith %}
+                        {% endwith %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            {# NEW: Pagination Controls #}
+            {% if conversations.has_other_pages %}
+                <div class="flex justify-center items-center space-x-2 mt-8">
+                    {% if conversations.has_previous %}
+                        <a href="?page=1{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.search_query %}&search_query={{ request.GET.search_query }}{% endif %}{% if request.GET.job_title %}&job_title={{ request.GET.job_title }}{% endif %}{% if request.GET.sort_by %}&sort_by={{ request.GET.sort_by }}{% endif %}"
+                           class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300 text-sm">
+                            First
+                        </a>
+                        <a href="?page={{ conversations.previous_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.search_query %}&search_query={{ request.GET.search_query }}{% endif %}{% if request.GET.job_title %}&job_title={{ request.GET.job_title }}{% endif %}{% if request.GET.sort_by %}&sort_by={{ request.GET.sort_by }}{% endif %}"
+                           class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300 text-sm">
+                            Previous
+                        </a>
+                    {% endif %}
+
+                    <span class="px-4 py-2 text-gray-700 bg-gray-200 rounded-md text-sm">
+                        Page {{ conversations.number }} of {{ conversations.paginator.num_pages }}
+                    </span>
+
+                    {% if conversations.has_next %}
+                        <a href="?page={{ conversations.next_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.search_query %}&search_query={{ request.GET.search_query }}{% endif %}{% if request.GET.job_title %}&job_title={{ request.GET.job_title }}{% endif %}{% if request.GET.sort_by %}&sort_by={{ request.GET.sort_by }}{% endif %}"
+                           class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300 text-sm">
+                            Next
+                        </a>
+                        <a href="?page={{ conversations.paginator.num_pages }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.search_query %}&search_query={{ request.GET.search_query }}{% endif %}{% if request.GET.job_title %}&job_title={{ request.GET.job_title }}{% endif %}{% if request.GET.sort_by %}&sort_by={{ request.GET.sort_by }}{% endif %}"
+                           class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300 text-sm">
+                            Last
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% else %}
+            <p class="text-center text-gray-600 text-lg py-6">No conversations found matching your criteria.</p>
+        {% endif %}
+
+    </div>
+{% endblock content %}

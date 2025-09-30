@@ -1,0 +1,70 @@
+<!-- mainapp/templates/mainapp/start_conversation.html -->
+
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="start-conversation-container bg-white p-8 rounded-lg shadow-lg max-w-md mx-auto my-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ title }}</h1>
+        <p class="text-gray-700 mb-6">You are initiating a conversation with <strong class="font-semibold">{{ job_seeker_profile.first_name }} {{ job_seeker_profile.last_name }}</strong>. Please provide a subject and your initial message.</p>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            {# Conversation Subject Field #}
+            <div class="mb-4">
+                <label for="{{ subject_form.subject.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ subject_form.subject.label }}
+                </label>
+                {{ subject_form.subject }}
+                {% if subject_form.subject.help_text %}
+                    <p class="mt-1 text-sm text-gray-500">{{ subject_form.subject.help_text }}</p>
+                {% endif %}
+                {% for error in subject_form.subject.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            {# Initial Message Content Field #}
+            <div class="mb-4">
+                <label for="{{ message_form.content.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
+                    Your Message
+                </label>
+                {{ message_form.content }}
+                {% if message_form.content.help_text %}
+                    <p class="mt-1 text-sm text-gray-500">{{ message_form.content.help_text }}</p>
+                {% endif %}
+                {% for error in message_form.content.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            {# Non-field errors for both forms #}
+            {% if subject_form.non_field_errors or message_form.non_field_errors %}
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                    <strong class="font-bold">Error!</strong>
+                    <ul class="mt-1 list-disc list-inside">
+                        {% for error in subject_form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                        {% for error in message_form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <div class="flex items-center justify-start gap-4 mt-6">
+                <button type="submit"
+                        class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-300 ease-in-out">
+                    Send Message & Start Conversation
+                </button>
+                <a href="{% url 'company_job_seeker_search' %}"
+                   class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gray-500 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition duration-300 ease-in-out">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+{% endblock content %}

@@ -1,0 +1,862 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-01T10:00:00Z",
+      "is_superuser": false,
+      "username": "company_user_1",
+      "first_name": "Company1",
+      "last_name": "Admin",
+      "email": "company1@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-01T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "user_type": "company"
+    }
+  },
+  {
+    "model": "mainapp.company",
+    "pk": 1,
+    "fields": {
+      "user_profile": 1,
+      "name": "Company #1 Inc.",
+      "description": "A leading company in the Technology sector.",
+      "website": "http://www.company1.com",
+      "contact_email": "info@company1.com",
+      "created_at": "2025-05-01T10:00:00Z",
+      "updated_at": "2025-05-15T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-02T10:00:00Z",
+      "is_superuser": false,
+      "username": "company_user_2",
+      "first_name": "Company2",
+      "last_name": "Admin",
+      "email": "company2@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-02T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "user_type": "company"
+    }
+  },
+  {
+    "model": "mainapp.company",
+    "pk": 2,
+    "fields": {
+      "user_profile": 2,
+      "name": "Company #2 Inc.",
+      "description": "A leading company in the Finance sector.",
+      "website": "http://www.company2.com",
+      "contact_email": "info@company2.com",
+      "created_at": "2025-05-02T10:00:00Z",
+      "updated_at": "2025-05-16T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-03T10:00:00Z",
+      "is_superuser": false,
+      "username": "company_user_3",
+      "first_name": "Company3",
+      "last_name": "Admin",
+      "email": "company3@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-03T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 3,
+    "fields": {
+      "user": 3,
+      "user_type": "company"
+    }
+  },
+  {
+    "model": "mainapp.company",
+    "pk": 3,
+    "fields": {
+      "user_profile": 3,
+      "name": "Company #3 Inc.",
+      "description": "A leading company in the Healthcare sector.",
+      "website": "http://www.company3.com",
+      "contact_email": "info@company3.com",
+      "created_at": "2025-05-03T10:00:00Z",
+      "updated_at": "2025-05-17T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-04T10:00:00Z",
+      "is_superuser": false,
+      "username": "company_user_4",
+      "first_name": "Company4",
+      "last_name": "Admin",
+      "email": "company4@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-04T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 4,
+    "fields": {
+      "user": 4,
+      "user_type": "company"
+    }
+  },
+  {
+    "model": "mainapp.company",
+    "pk": 4,
+    "fields": {
+      "user_profile": 4,
+      "name": "Company #4 Inc.",
+      "description": "A leading company in the Education sector.",
+      "website": "http://www.company4.com",
+      "contact_email": "info@company4.com",
+      "created_at": "2025-05-04T10:00:00Z",
+      "updated_at": "2025-05-18T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-05T10:00:00Z",
+      "is_superuser": false,
+      "username": "company_user_5",
+      "first_name": "Company5",
+      "last_name": "Admin",
+      "email": "company5@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-05T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 5,
+    "fields": {
+      "user": 5,
+      "user_type": "company"
+    }
+  },
+  {
+    "model": "mainapp.company",
+    "pk": 5,
+    "fields": {
+      "user_profile": 5,
+      "name": "Company #5 Inc.",
+      "description": "A leading company in the Marketing sector.",
+      "website": "http://www.company5.com",
+      "contact_email": "info@company5.com",
+      "created_at": "2025-05-05T10:00:00Z",
+      "updated_at": "2025-05-19T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 6,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-06T10:10:00Z",
+      "is_superuser": false,
+      "username": "jobseeker_user_1",
+      "first_name": "JobSeeker1",
+      "last_name": "Candidate",
+      "email": "jobseeker1@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-06T09:10:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 6,
+    "fields": {
+      "user": 6,
+      "user_type": "job_seeker"
+    }
+  },
+  {
+    "model": "mainapp.jobseeker",
+    "pk": 1,
+    "fields": {
+      "user_profile": 6,
+      "first_name": "JobSeeker1",
+      "last_name": "Candidate",
+      "email": "jobseeker1@example.com",
+      "phone_number": "+9988776651",
+      "created_at": "2025-05-06T10:00:00Z",
+      "updated_at": "2025-05-20T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 7,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-07T10:10:00Z",
+      "is_superuser": false,
+      "username": "jobseeker_user_2",
+      "first_name": "JobSeeker2",
+      "last_name": "Candidate",
+      "email": "jobseeker2@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-07T09:10:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 7,
+    "fields": {
+      "user": 7,
+      "user_type": "job_seeker"
+    }
+  },
+  {
+    "model": "mainapp.jobseeker",
+    "pk": 2,
+    "fields": {
+      "user_profile": 7,
+      "first_name": "JobSeeker2",
+      "last_name": "Candidate",
+      "email": "jobseeker2@example.com",
+      "phone_number": "+9988776652",
+      "created_at": "2025-05-07T10:00:00Z",
+      "updated_at": "2025-05-21T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 8,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-08T10:10:00Z",
+      "is_superuser": false,
+      "username": "jobseeker_user_3",
+      "first_name": "JobSeeker3",
+      "last_name": "Candidate",
+      "email": "jobseeker3@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-08T09:10:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 8,
+    "fields": {
+      "user": 8,
+      "user_type": "job_seeker"
+    }
+  },
+  {
+    "model": "mainapp.jobseeker",
+    "pk": 3,
+    "fields": {
+      "user_profile": 8,
+      "first_name": "JobSeeker3",
+      "last_name": "Candidate",
+      "email": "jobseeker3@example.com",
+      "phone_number": "+9988776653",
+      "created_at": "2025-05-08T10:00:00Z",
+      "updated_at": "2025-05-22T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 9,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-09T10:10:00Z",
+      "is_superuser": false,
+      "username": "jobseeker_user_4",
+      "first_name": "JobSeeker4",
+      "last_name": "Candidate",
+      "email": "jobseeker4@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-09T09:10:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 9,
+    "fields": {
+      "user": 9,
+      "user_type": "job_seeker"
+    }
+  },
+  {
+    "model": "mainapp.jobseeker",
+    "pk": 4,
+    "fields": {
+      "user_profile": 9,
+      "first_name": "JobSeeker4",
+      "last_name": "Candidate",
+      "email": "jobseeker4@example.com",
+      "phone_number": "+9988776654",
+      "created_at": "2025-05-09T10:00:00Z",
+      "updated_at": "2025-05-23T11:00:00Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 10,
+    "fields": {
+      "password": "pbkdf2_sha256$600000$yB3d5x4h2f1e0c9b8a7d6c5b4a3c2b1a$0Z1Y2X3W4V5U6T7S8R9Q0P1O2N3M4L5K6J7I8H9G",
+      "last_login": "2025-06-10T10:10:00Z",
+      "is_superuser": false,
+      "username": "jobseeker_user_5",
+      "first_name": "JobSeeker5",
+      "last_name": "Candidate",
+      "email": "jobseeker5@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-06-10T09:10:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "mainapp.userprofile",
+    "pk": 10,
+    "fields": {
+      "user": 10,
+      "user_type": "job_seeker"
+    }
+  },
+  {
+    "model": "mainapp.jobseeker",
+    "pk": 5,
+    "fields": {
+      "user_profile": 10,
+      "first_name": "JobSeeker5",
+      "last_name": "Candidate",
+      "email": "jobseeker5@example.com",
+      "phone_number": "+9988776655",
+      "created_at": "2025-05-10T10:00:00Z",
+      "updated_at": "2025-05-24T11:00:00Z"
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 1,
+    "fields": {
+      "company": 1,
+      "title": "Software Engineer - Company 1",
+      "industry": "IT",
+      "occupation": "Development",
+      "position": "Mid Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #1. Join our innovative team and make an impact!",
+      "published_date": "2025-05-11",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 2,
+    "fields": {
+      "company": 1,
+      "title": "Marketing Specialist - Company 1",
+      "industry": "Marketing",
+      "occupation": "Sales",
+      "position": "Junior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #1. Join our innovative team and make an impact!",
+      "published_date": "2025-05-12",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 3,
+    "fields": {
+      "company": 1,
+      "title": "Financial Analyst - Company 1",
+      "industry": "Finance",
+      "occupation": "Analysis",
+      "position": "Senior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #1. Join our innovative team and make an impact!",
+      "published_date": "2025-05-13",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 4,
+    "fields": {
+      "company": 1,
+      "title": "Customer Support Rep - Company 1",
+      "industry": "Customer Service",
+      "occupation": "Support",
+      "position": "Entry Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #1. Join our innovative team and make an impact!",
+      "published_date": "2025-05-14",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 5,
+    "fields": {
+      "company": 1,
+      "title": "Data Scientist - Company 1",
+      "industry": "Data Analytics",
+      "occupation": "Research",
+      "position": "Lead",
+      "description": "We are looking for a talented individual for this exciting role at Company #1. Join our innovative team and make an impact!",
+      "published_date": "2025-05-15",
+      "is_active": false
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 6,
+    "fields": {
+      "company": 2,
+      "title": "Software Engineer - Company 2",
+      "industry": "IT",
+      "occupation": "Development",
+      "position": "Mid Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #2. Join our innovative team and make an impact!",
+      "published_date": "2025-05-11",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 7,
+    "fields": {
+      "company": 2,
+      "title": "Marketing Specialist - Company 2",
+      "industry": "Marketing",
+      "occupation": "Sales",
+      "position": "Junior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #2. Join our innovative team and make an impact!",
+      "published_date": "2025-05-12",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 8,
+    "fields": {
+      "company": 2,
+      "title": "Financial Analyst - Company 2",
+      "industry": "Finance",
+      "occupation": "Analysis",
+      "position": "Senior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #2. Join our innovative team and make an impact!",
+      "published_date": "2025-05-13",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 9,
+    "fields": {
+      "company": 2,
+      "title": "Customer Support Rep - Company 2",
+      "industry": "Customer Service",
+      "occupation": "Support",
+      "position": "Entry Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #2. Join our innovative team and make an impact!",
+      "published_date": "2025-05-14",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 10,
+    "fields": {
+      "company": 2,
+      "title": "Data Scientist - Company 2",
+      "industry": "Data Analytics",
+      "occupation": "Research",
+      "position": "Lead",
+      "description": "We are looking for a talented individual for this exciting role at Company #2. Join our innovative team and make an impact!",
+      "published_date": "2025-05-15",
+      "is_active": false
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 11,
+    "fields": {
+      "company": 3,
+      "title": "Software Engineer - Company 3",
+      "industry": "IT",
+      "occupation": "Development",
+      "position": "Mid Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #3. Join our innovative team and make an impact!",
+      "published_date": "2025-05-11",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 12,
+    "fields": {
+      "company": 3,
+      "title": "Marketing Specialist - Company 3",
+      "industry": "Marketing",
+      "occupation": "Sales",
+      "position": "Junior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #3. Join our innovative team and make an impact!",
+      "published_date": "2025-05-12",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 13,
+    "fields": {
+      "company": 3,
+      "title": "Financial Analyst - Company 3",
+      "industry": "Finance",
+      "occupation": "Analysis",
+      "position": "Senior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #3. Join our innovative team and make an impact!",
+      "published_date": "2025-05-13",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 14,
+    "fields": {
+      "company": 3,
+      "title": "Customer Support Rep - Company 3",
+      "industry": "Customer Service",
+      "occupation": "Support",
+      "position": "Entry Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #3. Join our innovative team and make an impact!",
+      "published_date": "2025-05-14",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 15,
+    "fields": {
+      "company": 3,
+      "title": "Data Scientist - Company 3",
+      "industry": "Data Analytics",
+      "occupation": "Research",
+      "position": "Lead",
+      "description": "We are looking for a talented individual for this exciting role at Company #3. Join our innovative team and make an impact!",
+      "published_date": "2025-05-15",
+      "is_active": false
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 16,
+    "fields": {
+      "company": 4,
+      "title": "Software Engineer - Company 4",
+      "industry": "IT",
+      "occupation": "Development",
+      "position": "Mid Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #4. Join our innovative team and make an impact!",
+      "published_date": "2025-05-11",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 17,
+    "fields": {
+      "company": 4,
+      "title": "Marketing Specialist - Company 4",
+      "industry": "Marketing",
+      "occupation": "Sales",
+      "position": "Junior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #4. Join our innovative team and make an impact!",
+      "published_date": "2025-05-12",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 18,
+    "fields": {
+      "company": 4,
+      "title": "Financial Analyst - Company 4",
+      "industry": "Finance",
+      "occupation": "Analysis",
+      "position": "Senior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #4. Join our innovative team and make an impact!",
+      "published_date": "2025-05-13",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 19,
+    "fields": {
+      "company": 4,
+      "title": "Customer Support Rep - Company 4",
+      "industry": "Customer Service",
+      "occupation": "Support",
+      "position": "Entry Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #4. Join our innovative team and make an impact!",
+      "published_date": "2025-05-14",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 20,
+    "fields": {
+      "company": 4,
+      "title": "Data Scientist - Company 4",
+      "industry": "Data Analytics",
+      "occupation": "Research",
+      "position": "Lead",
+      "description": "We are looking for a talented individual for this exciting role at Company #4. Join our innovative team and make an impact!",
+      "published_date": "2025-05-15",
+      "is_active": false
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 21,
+    "fields": {
+      "company": 5,
+      "title": "Software Engineer - Company 5",
+      "industry": "IT",
+      "occupation": "Development",
+      "position": "Mid Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #5. Join our innovative team and make an impact!",
+      "published_date": "2025-05-11",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 22,
+    "fields": {
+      "company": 5,
+      "title": "Marketing Specialist - Company 5",
+      "industry": "Marketing",
+      "occupation": "Sales",
+      "position": "Junior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #5. Join our innovative team and make an impact!",
+      "published_date": "2025-05-12",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 23,
+    "fields": {
+      "company": 5,
+      "title": "Financial Analyst - Company 5",
+      "industry": "Finance",
+      "occupation": "Analysis",
+      "position": "Senior Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #5. Join our innovative team and make an impact!",
+      "published_date": "2025-05-13",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 24,
+    "fields": {
+      "company": 5,
+      "title": "Customer Support Rep - Company 5",
+      "industry": "Customer Service",
+      "occupation": "Support",
+      "position": "Entry Level",
+      "description": "We are looking for a talented individual for this exciting role at Company #5. Join our innovative team and make an impact!",
+      "published_date": "2025-05-14",
+      "is_active": true
+    }
+  },
+  {
+    "model": "mainapp.joboffer",
+    "pk": 25,
+    "fields": {
+      "company": 5,
+      "title": "Data Scientist - Company 5",
+      "industry": "Data Analytics",
+      "occupation": "Research",
+      "position": "Lead",
+      "description": "We are looking for a talented individual for this exciting role at Company #5. Join our innovative team and make an impact!",
+      "published_date": "2025-05-15",
+      "is_active": false
+    }
+  },
+  {
+    "model": "mainapp.responsefield",
+    "pk": 1,
+    "fields": {
+      "job_offer": 1,
+      "field_name": "Years of Relevant Experience",
+      "field_type": "number",
+      "is_required": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "mainapp.responsefield",
+    "pk": 2,
+    "fields": {
+      "job_offer": 1,
+      "field_name": "Portfolio Link",
+      "field_type": "text",
+      "is_required": false,
+      "order": 2
+    }
+  },
+  {
+    "model": "mainapp.responsefield",
+    "pk": 3,
+    "fields": {
+      "job_offer": 2,
+      "field_name": "Expected Salary (Annual)",
+      "field_type": "number",
+      "is_required": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "mainapp.responsefield",
+    "pk": 4,
+    "fields": {
+      "job_offer": 3,
+      "field_name": "Availability Start Date",
+      "field_type": "date",
+      "is_required": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "mainapp.responsefield",
+    "pk": 5,
+    "fields": {
+      "job_offer": 6,
+      "field_name": "Highest Degree",
+      "field_type": "text",
+      "is_required": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "mainapp.responsefield",
+    "pk": 6,
+    "fields": {
+      "job_offer": 11,
+      "field_name": "Cover Letter (Optional)",
+      "field_type": "textarea",
+      "is_required": false,
+      "order": 1
+    }
+  },
+  {
+    "model": "mainapp.application",
+    "pk": 1,
+    "fields": {
+      "job_offer": 1,
+      "job_seeker": 1,
+      "application_date": "2025-06-07T11:00:00Z",
+      "status": "pending",
+      "response_data": {
+        "years_of_relevant_experience": 3,
+        "portfolio_link": "http://jobseeker1.dev/portfolio"
+      }
+    }
+  },
+  {
+    "model": "mainapp.application",
+    "pk": 2,
+    "fields": {
+      "job_offer": 2,
+      "job_seeker": 2,
+      "application_date": "2025-06-07T11:30:00Z",
+      "status": "accepted",
+      "response_data": {
+        "expected_salary_annual": 85000
+      }
+    }
+  },
+  {
+    "model": "mainapp.application",
+    "pk": 3,
+    "fields": {
+      "job_offer": 6,
+      "job_seeker": 3,
+      "application_date": "2025-06-08T09:00:00Z",
+      "status": "rejected",
+      "response_data": {
+        "highest_degree": "Master's"
+      }
+    }
+  },
+  {
+    "model": "mainapp.application",
+    "pk": 4,
+    "fields": {
+      "job_offer": 1,
+      "job_seeker": 4,
+      "application_date": "2025-06-08T10:00:00Z",
+      "status": "reviewed",
+      "response_data": {
+        "years_of_relevant_experience": 2,
+        "portfolio_link": "http://jobseeker4.dev/portfolio"
+      }
+    }
+  }
+]

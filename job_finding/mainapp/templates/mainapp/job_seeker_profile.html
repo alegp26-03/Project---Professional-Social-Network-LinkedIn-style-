@@ -1,0 +1,263 @@
+<!-- job_finding/mainapp/templates/mainapp/job_seeker_profile.html -->
+
+{% extends "base.html" %}
+{% load mainapp_filters %} {# Asegúrate de que esto esté en la parte superior para cargar filtros personalizados como 'filename' #}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="profile-container bg-white p-8 rounded-lg shadow-lg max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ title }}</h1>
+        <p class="text-gray-700 mb-6">Welcome, <strong class="font-semibold">{{ job_seeker.first_name }} {{ job_seeker.last_name }}</strong>!</p>
+
+        {# Sección de Información Personal #}
+        <div class="mb-10 p-6 bg-blue-50 rounded-lg border border-blue-200">
+            <div class="flex items-center justify-between mb-4 border-b-2 border-blue-500 pb-2">
+                <h2 class="text-2xl font-semibold text-gray-800">Personal Information</h2>
+                <div class="flex space-x-3">
+                    <a href="{% url 'edit_job_seeker_profile' %}"
+                       class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition duration-300 ease-in-out text-sm font-medium shadow-sm">
+                        Edit Info
+                    </a>
+                    <a href="{% url 'manage_job_alerts' %}"
+                       class="inline-flex items-center px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition duration-300 ease-in-out text-sm font-medium shadow-sm">
+                        Manage Job Alerts
+                    </a>
+                </div>
+            </div>
+            {# Contenedor principal del grid de información personal #}
+            {# Se elimina la clase de color aquí para aplicarla individualmente a cada párrafo #}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                {# Aplicación explícita de text-gray-700 a cada párrafo #}
+                <p class="text-gray-700"><strong class="font-semibold">First Name:</strong> {{ job_seeker.first_name }}</p>
+                <p class="text-gray-700"><strong class="font-semibold">Last Name:</strong> {{ job_seeker.last_name }}</p>
+                <p class="text-gray-700"><strong class="font-semibold">Contact Email:</strong> {{ job_seeker.contact_email|default:"Not provided" }}</p>
+                {% if job_seeker.phone_number %}
+                    <p class="text-gray-700"><strong class="font-semibold">Phone Number:</strong> {{ job_seeker.phone_number }}</p>
+                {% else %}
+                    <p class="text-gray-700">Phone Number: Not provided</p> {# Color explícito para consistencia #}
+                {% endif %}
+
+                {# Perfil de LinkedIn y Otro Enlace de CV #}
+                {% if job_seeker.linkedin_profile %}
+                    <p class="text-gray-700"><strong class="font-semibold">LinkedIn Profile:</strong>
+                        <a href="{{ job_seeker.linkedin_profile }}" target="_blank" class="text-blue-600 hover:underline">
+                            {{ job_seeker.linkedin_profile }}
+                        </a>
+                    </p>
+                {% else %}
+                    <p class="text-gray-700">LinkedIn Profile: Not provided</p> {# Color explícito para consistencia #}
+                {% endif %}
+
+                {% if job_seeker.other_resume_link %} {# Usando 'other_resume_link' como se define en el modelo #}
+                    <p class="text-gray-700"><strong class="font-semibold">Other Resume Link:</strong>
+                        <a href="{{ job_seeker.other_resume_link }}" target="_blank" class="text-blue-600 hover:underline">
+                            {{ job_seeker.other_resume_link }}
+                        </a>
+                    </p>
+                {% else %}
+                    <p class="text-gray-700">Other Resume Link: Not provided</p> {# Color explícito para consistencia #}
+                {% endif %}
+
+                <p class="text-gray-700"><strong class="font-semibold">Address:</strong> {{ job_seeker.address|default:"Not provided" }}</p>
+                <p class="text-gray-700"><strong class="font-semibold">City:</strong> {{ job_seeker.city|default:"Not provided" }}</p>
+                <p class="text-gray-700"><strong class="font-semibold">Country:</strong> {{ job_seeker.country|default:"Not provided" }}</p>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">Work Experience:</h3>
+            <p class="text-gray-700 whitespace-pre-wrap mb-4">{{ job_seeker.experience|default:"No work experience provided yet." }}</p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">Education:</h3>
+            <p class="text-gray-700 whitespace-pre-wrap mb-4">{{ job_seeker.education|default:"No education details provided yet." }}</p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">Skills:</h3>
+            <p class="text-gray-700 whitespace-pre-wrap mb-6">{{ job_seeker.skills|default:"No skills provided yet." }}</p>
+
+            {# Sección de Visualización del CV #}
+            <div class="border-t pt-4 border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Resume:</h3>
+                {% if job_seeker.resume %}
+                    <p class="text-gray-700 mb-2">Current Resume:
+                        <a href="{{ job_seeker.resume.url }}" target="_blank" class="text-blue-600 hover:underline inline-flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.414L14.586 5A2 2 0 0115 5.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 10a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm0-3a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm0-3a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            View/Download ({{ job_seeker.resume.name|filename }})
+                        </a>
+                    </p>
+                {% else %}
+                    <p class="text-gray-700">No resume uploaded yet. You can upload one in your <a href="{% url 'edit_job_seeker_profile' %}" class="text-blue-600 hover:underline">Edit Profile</a> section.</p>
+                {% endif %}
+            </div>
+
+            {# Nueva: Sección de Información de la Cuenta de Usuario #}
+            <div class="mt-6 pt-4 border-t border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Account Information:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <p class="text-gray-700"><strong class="font-semibold">Username:</strong> {{ job_seeker.user_profile.user.username }}</p>
+                    <p class="text-gray-700"><strong class="font-semibold">User Account Email:</strong> {{ job_seeker.user_profile.user.email|default:"Not provided" }}</p>
+                    <p class="text-gray-700"><strong class="font-semibold">Account Created On:</strong> {{ job_seeker.user_profile.user.date_joined|date:"F j, Y, P" }}</p>
+                    {% if job_seeker.user_profile.user.last_login %}
+                        <p class="text-gray-700"><strong class="font-semibold">Last Login:</strong> {{ job_seeker.user_profile.user.last_login|date:"F j, Y, P" }}</p>
+                    {% else %}
+                        <p class="text-gray-700">Last Login: Never</p> {# Color explícito para consistencia #}
+                    {% endif %}
+                </div>
+            </div>
+
+            {# Medidor de Completitud del Perfil #}
+            <div class="mt-6 pt-4 border-t border-blue-300">
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Profile Completeness:</h3>
+                <div class="w-full bg-gray-200 rounded-full h-4 relative">
+                    <div class="bg-green-500 h-4 rounded-full transition-all duration-500 ease-out"
+                         style="width: {{ profile_completeness_percentage }}%;">
+                        <span class="absolute right-2 top-0 text-white text-xs font-bold leading-4"
+                              style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                            {{ profile_completeness_percentage }}%
+                        </span>
+                    </div>
+                </div>
+                {% if profile_completeness_percentage < 100 %}
+                    <p class="text-sm text-gray-700 mt-3">
+                        Complete your profile to increase your chances!
+                        <a href="{% url 'edit_job_seeker_profile' %}" class="text-blue-600 hover:underline font-medium">Edit your info</a>.
+                    </p>
+                    {% if profile_suggestions %}
+                        <p class="text-sm text-gray-700 mt-2 font-medium">Suggestions:</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 ml-4">
+                            {% for suggestion in profile_suggestions %}
+                                <li>{{ suggestion }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% else %}
+                    <p class="text-sm text-green-700 mt-3 font-semibold">Great! Your profile is 100% complete!</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {# Sección Mis Aplicaciones #}
+        <div class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 mb-4">My Applications</h2>
+            {% if submitted_applications %}
+                <div class="space-y-4">
+                    {% for application in submitted_applications %}
+                        <div class="bg-gray-50 p-4 rounded-lg shadow-sm border border-gray-200 flex flex-col gap-2">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div>
+                                    <h3 class="text-lg font-medium text-gray-900">
+                                        Application for <a href="{% url 'job_detail' application.job_offer.id %}" class="text-blue-600 hover:underline">{{ application.job_offer.title }}</a>
+                                        at <span class="font-semibold">{{ application.job_offer.company.name }}</span>
+                                    </h3>
+                                    <p class="text-sm text-gray-600 mt-1">
+                                        Applied on: {{ application.application_date|date:"F j, Y, P" }} | Current Status:
+                                        <span class="font-bold
+                                            {% if application.status == 'accepted' %}text-green-600
+                                            {% elif application.status == 'rejected' %}text-red-600
+                                            {% elif application.status == 'reviewed' %}text-blue-600
+                                            {% else %}text-yellow-600{% endif %}">
+                                            {{ application.get_status_display }}
+                                        </span>
+                                    </p>
+                                </div>
+                                <a href="{% url 'job_detail' application.job_offer.id %}"
+                                   class="px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 text-sm transition duration-300">
+                                    View Job Details
+                                </a>
+                            </div>
+
+                            {% if application.history.all %}
+                                <div class="mt-4 pt-4 border-t border-gray-200">
+                                    <h4 class="text-md font-semibold text-gray-700 mb-2">Status History:</h4>
+                                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                                        {% for history_entry in application.history.all %}
+                                            <li>
+                                                {% if history_entry.old_status %}
+                                                    Status changed from <span class="font-semibold">{{ history_entry.get_old_status_display }}</span> to <span class="font-semibold">{{ history_entry.get_new_status_display }}</span> on {{ history_entry.change_date|date:"F j, Y, P" }}
+                                                {% else %}
+                                                    Application created with status <span class="font-semibold">{{ history_entry.get_new_status_display }}</span> on {{ history_entry.change_date|date:"F j, Y, P" }}
+                                                {% endif %}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center text-gray-700 text-lg py-6">You haven't submitted any applications yet. Find great jobs <a href="{% url 'job_list' %}" class="text-blue-600 hover:underline">here</a>!</p>
+            {% endif %}
+        </div>
+
+        {# Sección Mis Ofertas de Empleo Guardadas #}
+        <div class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 mb-4">My Saved Job Offers</h2>
+            {% if saved_job_offers %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for saved_job in saved_job_offers %}
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 ease-in-out border border-gray-200">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ saved_job.job_offer.title }}</h3>
+                            <p class="text-sm text-gray-600 mb-1"><strong>Company:</strong> <span class="font-medium">{{ saved_job.job_offer.company.name }}</span></p>
+                            <p class="text-sm text-gray-600 mb-1"><strong>Industry:</strong> <span class="font-medium">{{ saved_job.job_offer.industry }}</span></p>
+                            <p class="text-sm text-gray-600 mb-1"><strong>Position:</strong> <span class="font-medium">{{ saved_job.job_offer.position }}</span></p>
+                            <p class="text-xs text-gray-500 mt-2 mb-3">Saved on: {{ saved_job.saved_date|date:"F j, Y" }}</p>
+
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <a href="{% url 'job_detail' saved_job.job_offer.id %}"
+                                   class="inline-block px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300 ease-in-out text-sm font-medium shadow-sm">
+                                   View Details
+                                </a>
+                                <form action="{% url 'toggle_save_job' saved_job.job_offer.id %}" method="post" class="inline-block">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="inline-block px-4 py-2 bg-yellow-500 text-gray-900 rounded-md hover:bg-yellow-600 transition duration-300 ease-in-out text-sm font-medium">
+                                        Unsave
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center text-gray-700 text-lg py-6">You haven't saved any job offers yet. Start exploring jobs <a href="{% url 'job_list' %}" class="text-blue-600 hover:underline">here</a> and save your favorites!</p>
+            {% endif %}
+        </div>
+
+        {# Sección de Recomendaciones de Empleo #}
+        <div>
+            <h2 class="text-2xl font-semibold text-gray-800 border-b-2 border-blue-500 pb-2 mb-4">Job Recommendations</h2>
+            {# NEW: Add a descriptive text for personalized recommendations #}
+            <p class="text-gray-700 mb-6">Here are personalized job recommendations based on your profile, skills, experience, and active job alerts:</p>
+
+            {% if recommended_jobs %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for offer in recommended_jobs %}
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 ease-in-out border border-gray-200">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                                <a href="{% url 'job_detail' offer.id %}" class="text-blue-600 hover:underline">
+                                    {{ offer.title }}
+                                </a>
+                            </h3>
+                            <p class="text-sm text-gray-600 mb-1"><strong>Company:</strong>
+                                <a href="{% url 'company_public_profile' offer.company.id %}" class="text-purple-600 hover:underline">
+                                    {{ offer.company.name }}
+                                </a>
+                            </p>
+                            <p class="text-sm text-gray-600 mb-1"><strong>Industry:</strong> <span class="font-medium">{{ offer.industry }}</span></p>
+                            <p class="text-sm text-gray-600 mb-1"><strong>Position:</strong> <span class="font-medium">{{ offer.position }}</span></p>
+                            <p class="text-xs text-gray-500 mt-2 mb-3">Published: {{ offer.published_date|date:"F j, Y" }}</p>
+                            <a href="{% url 'job_detail' offer.id %}"
+                               class="inline-block px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300 ease-in-out text-sm font-medium shadow-sm">
+                               View Details
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center text-gray-700 text-lg py-6">No new recommendations at the moment. Try completing your <a href="{% url 'edit_job_seeker_profile' %}" class="text-blue-600 hover:underline">profile</a> or creating some <a href="{% url 'manage_job_alerts' %}" class="text-purple-600 hover:underline">Job Alerts</a> to get personalized recommendations!</p>
+            {% endif %}
+        </div>
+
+    </div>
+{% endblock content %}

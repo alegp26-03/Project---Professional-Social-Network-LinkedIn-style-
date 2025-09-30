@@ -1,0 +1,121 @@
+<!-- job_finding/mainapp/templates/mainapp/conversation_detail.html -->
+
+{% extends "base.html" %}
+{% load mainapp_filters %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="conversation-detail-container bg-white p-8 rounded-lg shadow-lg max-w-4xl mx-auto flex flex-col h-full">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ title }}</h1>
+
+        {# NEW: Archive Conversation Button #}
+        {% if request.user.is_authenticated and conversation.is_active %} {# Only show if active and user is logged in #}
+            <div class="mb-4 text-right">
+                <form action="{% url 'archive_conversation' conversation.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-300 ease-in-out">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                        </svg>
+                        Archive Conversation
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+
+        {% if conversation.subject %}
+            <p class="text-gray-700 mb-4"><strong>Subject:</strong> {{ conversation.subject }}</p>
+        {% endif %}
+        {% if conversation.job_offer %}
+            <p class="text-gray-700 mb-4"><strong>Regarding Job:</strong>
+                <a href="{% url 'job_detail' conversation.job_offer.id %}" class="text-blue-600 hover:underline">
+                    {{ conversation.job_offer.title }}
+                </a>
+            </p>
+        {% endif %}
+
+        {# Archived Conversation Alert (existing) #}
+        {% if not conversation.is_active %}
+            <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded relative mb-6 text-center" role="alert">
+                <strong class="font-bold">This conversation is archived.</strong> You cannot send new messages in this thread.
+                Please start a new conversation if needed.
+            </div>
+        {% endif %}
+
+        <div class="flex-1 overflow-y-auto p-4 bg-gray-50 rounded-md border border-gray-200 mb-6 custom-scroll">
+            <div class="space-y-4">
+                {% for message in messages %}
+                    <div class="flex {% if message.sender == request.user %}justify-end{% else %}justify-start{% endif %}">
+                        <div class="max-w-md p-3 rounded-lg shadow-sm
+                            {% if message.sender == request.user %}bg-blue-500 text-white rounded-br-none{% else %}bg-gray-200 text-gray-900 rounded-bl-none{% endif %}">
+                            <p class="font-semibold text-sm">
+                                {% if message.sender == request.user %}You{% else %}{{ message.sender.first_name|default:message.sender.username }}{% endif %}:
+                            </p>
+                            <p class="text-base break-words">{{ message.content }}</p>
+                            <p class="text-xs {% if message.sender == request.user %}text-blue-200{% else %}text-gray-600{% endif %} mt-1 text-right">
+                                {{ message.timestamp|date:"P, F j" }}
+                                {% if message.sender == request.user and message.is_read %}
+                                    <span title="Read" class="ml-1 text-green-200">✓</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-center text-gray-600 text-lg py-10">No messages in this conversation yet. Be the first to send one!</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# Message Input Form - Render only if conversation is active #}
+        {% if conversation.is_active %}
+            <form method="post" action="{% url 'conversation_detail' conversation.id %}" class="mt-auto pt-4 border-t border-gray-200">
+                {% csrf_token %}
+                <div class="flex items-center gap-4">
+                    {{ form.content }}
+                    <button type="submit"
+                            class="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-300 ease-in-out text-base font-medium shadow-sm">
+                        Send
+                    </button>
+                </div>
+                {% for error in form.content.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+                {% if form.non_field_errors %}
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-2" role="alert">
+                        <strong class="font-bold">Error!</strong>
+                        <ul class="mt-1 list-disc list-inside">
+                            {% for error in form.non_field_errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            </form>
+        {% else %}
+            {# The alert message above already handles this #}
+        {% endif %}
+    </div>
+
+    {# Optional: Add custom scrollbar styling if default browser scrollbar is not appealing #}
+    <style>
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+{% endblock content %}
